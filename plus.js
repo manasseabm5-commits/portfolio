@@ -32,7 +32,7 @@ if (mur && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   ranger();
 }
 
-// 3. Téléphone navigable et YAKA AI en démonstration
+// 3. Téléphone navigable et chat avec YAKA AI
 const demo = document.getElementById('demo');
 if (demo) {
   const image = demo.querySelector('.ecran-img'), chat = demo.querySelector('.chat'), fil = demo.querySelector('.fil');
@@ -51,42 +51,70 @@ if (demo) {
     aller(onglets[(i + 1) % onglets.length]);
   });
 
-  const simple = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const metiers = ['electricien', 'plombier', 'macon', 'peintre', 'menuisier', 'mecanicien', 'coiffeur', 'coiffeuse', 'couturier', 'soudeur', 'frigoriste', 'carreleur', 'serrurier', 'photographe', 'informaticien', 'nettoyage'];
-  const lieux = ['kinshasa', 'matadi', 'gombe', 'kintambo', 'ngaliema', 'limete', 'lemba'];
-  const joli = { electricien: 'électricien', macon: 'maçon', mecanicien: 'mécanicien' };
-  function repondre(question) {
-    const q = simple(question);
-    const m = metiers.find(x => q.includes(x));
-    const l = lieux.find(x => q.includes(x));
-    const ou = l ? ' à ' + l[0].toUpperCase() + l.slice(1) : '';
-    if (m) return `Vous cherchez un ${joli[m] || m}${ou}. Dans l'application, je vous montre les professionnels disponibles${ou || ' près de chez vous'} et vous pouvez leur écrire directement.` + (l ? '' : ' Dans quelle commune êtes-vous ?');
-    if (l) return `Très bien, ${ou.slice(3)}. Quel métier vous faut-il : électricien, plombier, coiffeur… ?`;
-    if (/bonjour|bonsoir|salut|hello|mbote/.test(q)) return 'Bonjour ! Je suis YAKA AI. Quel professionnel cherchez-vous, et dans quelle commune ?';
-    if (/boutique|acheter|produit|vendre/.test(q)) return 'Yaka Shop permet d\'acheter près de chez vous, directement aux vendeurs. Les boutiques sont vérifiées.';
-    if (/devenir|inscri|travail|pro\b/.test(q)) return 'Pour devenir pro : créez votre profil, ajoutez les photos de vos travaux, puis recevez des demandes de clients.';
-    if (/manasse|qui.*(cree|fait)/.test(q)) return 'YAKA a été conçu par Manassé Akonda, développeur IA & web junior à Kinshasa.';
-    return 'Je peux vous aider à trouver un professionnel. Essayez : « un électricien à Matadi ».';
-  }
+  // La vraie YAKA AI, par sa porte publique (sans compte ni cookie)
+  const PORTE = 'https://yaka-services-v2.onrender.com/api/v1/ai/demo';
+  const INDISPONIBLE = 'Démonstration indisponible pour le moment.';
+  const historique = [];
+  let occupe = false;
   function bulle(texte, moi) {
     const d = document.createElement('div');
     d.className = 'bulle' + (moi ? ' moi' : '');
     d.textContent = texte;
     fil.appendChild(d);
     fil.scrollTop = fil.scrollHeight;
+    return d;
   }
-  function envoyer(t) {
-    bulle(t, true);
-    setTimeout(() => bulle(repondre(t)), 500);
+  function lienYaka(d) {
+    const a = document.createElement('a');
+    a.href = 'https://yaka-services-v2.onrender.com';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Ouvrir le vrai Yaka';
+    d.append(document.createElement('br'), a);
+  }
+  async function envoyer(texte, lang = 'fr') {
+    if (occupe) return;
+    occupe = true;
+    bulle(texte, true);
+    const reponse = bulle('…');
+    const reveil = setTimeout(() => (reponse.textContent = 'YAKA se réveille…'), 5000);
+    const arret = new AbortController();
+    const limite = setTimeout(() => arret.abort(), 75000);
+    try {
+      const r = await fetch(PORTE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: texte, lang, history: historique.slice(-4) }),
+        signal: arret.signal,
+      });
+      const data = await r.json().catch(() => ({}));
+      clearTimeout(reveil);
+      if (r.ok && data.reply) {
+        reponse.textContent = data.reply;
+        historique.push({ role: 'user', content: texte }, { role: 'assistant', content: data.reply });
+      } else if ([403, 422, 429].includes(r.status) && typeof data.error === 'string') {
+        reponse.textContent = data.error;
+      } else {
+        reponse.textContent = INDISPONIBLE;
+        lienYaka(reponse);
+      }
+    } catch (e) {
+      clearTimeout(reveil);
+      reponse.textContent = arret.signal.aborted ? 'YAKA met trop de temps à répondre. Réessayez dans un instant.' : INDISPONIBLE;
+      lienYaka(reponse);
+    }
+    clearTimeout(limite);
+    occupe = false;
+    fil.scrollTop = fil.scrollHeight;
   }
   demo.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
     const c = e.target.elements.q, t = c.value.trim();
-    if (!t) return;
+    if (!t || occupe) return;
     c.value = '';
     envoyer(t);
   });
-  demo.querySelectorAll('.idees button').forEach(b => b.addEventListener('click', () => envoyer(b.textContent)));
+  demo.querySelectorAll('.idees button').forEach(b => b.addEventListener('click', () => envoyer(b.textContent, b.dataset.lang || 'fr')));
 }
 
 // Pas de zoom avec les doigts (Safari ignore le réglage de la page, il faut le bloquer ici)
