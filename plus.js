@@ -2,12 +2,10 @@
 const intro = document.getElementById('intro');
 if (intro) {
   const fermer = () => { intro.classList.add('parti'); document.body.classList.remove('bloque'); setTimeout(() => intro.remove(), 900); };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) intro.remove();
-  else {
-    document.body.classList.add('bloque');
-    intro.addEventListener('click', fermer);
-    setTimeout(fermer, 4600);
-  }
+  // Toujours affiché à l'ouverture, sur ordinateur comme sur téléphone
+  document.body.classList.add('bloque');
+  intro.addEventListener('click', fermer);
+  setTimeout(fermer, 4600);
 }
 
 // 2. Les photos arrivent en désordre et se rangent au fil du défilement
@@ -90,3 +88,7 @@ if (demo) {
   });
   demo.querySelectorAll('.idees button').forEach(b => b.addEventListener('click', () => envoyer(b.textContent)));
 }
+
+// Pas de zoom avec les doigts (Safari ignore le réglage de la page, il faut le bloquer ici)
+['gesturestart', 'gesturechange'].forEach(n => document.addEventListener(n, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
