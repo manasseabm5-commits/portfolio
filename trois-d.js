@@ -1,6 +1,6 @@
 // Un seul canvas fixe : le téléphone suit le défilement de scène en scène.
 // Si la 3D ne charge pas, le site reste complet.
-const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calme) demarrer().catch(e => console.warn('3D désactivée :', e.message));
 
 async function demarrer() {
@@ -50,7 +50,7 @@ async function demarrer() {
   const matRoche = new THREE.MeshStandardMaterial({ color: 0x1b3338, roughness: 0.85, metalness: 0.2, flatShading: true });
   const roches = new THREE.Group();
   const places = [[-1, .15, 1.0], [1.05, -.35, 1.2], [.85, .7, .35], [-.7, -.75, .55], [-.45, .65, .18], [.45, -.7, .22], [-.95, -.25, .3], [.95, .15, .16]];
-  places.slice(0, mobile() ? 5 : 8).forEach(([x, y, t], n) => {
+  places.forEach(([x, y, t], n) => {
     const g = new THREE.IcosahedronGeometry(1, 2), a = g.attributes.position, v = new THREE.Vector3();
     for (let i = 0; i < a.count; i++) {
       v.fromBufferAttribute(a, i);
@@ -77,15 +77,17 @@ async function demarrer() {
   const $ = s => document.querySelector(s);
   const poses = () => {
     const m = mobile();
+    // Sur téléphone, chaque scène a sa place réservée : même 3D que sur ordinateur, sans cacher le texte
+    const sur = (sel, q) => (m ? { ...q, a: sel + ' .socle', k: q.pod ? .56 : .85, cy: q.pod ? .34 : .5 } : q);
     return [
       { s: '#accueil', x: m ? .5 : .74, y: m ? .47 : .56, h: m ? .27 : .52, ry: -.5, rz: .16, r: 1 },
-      { s: '#apropos', x: .93, y: .78, h: m ? 0 : .28, ry: .6, rz: -.2, r: .75 },
-      { s: '#competences', x: .78, y: .52, h: m ? 0 : .62, ry: -.6, rz: -.22, r: .45 },
-      { s: '#ia', x: .82, y: .5, h: m ? 0 : .55, ry: .5, rz: .1, r: .2 },
+      sur('#apropos', { s: '#apropos', x: .93, y: .78, h: m ? 0 : .28, ry: .6, rz: -.2, r: .75 }),
+      sur('#competences', { s: '#competences', x: .78, y: .52, h: m ? 0 : .62, ry: -.6, rz: -.22, r: .45 }),
+      sur('#ia', { s: '#ia', x: .82, y: .5, h: m ? 0 : .55, ry: .5, rz: .1, r: .2 }),
       { s: '#yaka', a: '#yaka .tel', ry: 0, rz: 0, r: 0 },
       { s: '#yaka-details', x: -.4, y: .5, h: 0, ry: .8, rz: -.07, r: 0, tex: 1 },
       { s: '#ecrans', x: 1.2, y: .5, h: 0, ry: .6, rz: 0, r: 0, tex: 1 },
-      { s: '#parcours', x: .76, y: .46, h: m ? 0 : .46, ry: -.25, rz: 0, r: 0, pod: 1, tex: 1 },
+      sur('#parcours', { s: '#parcours', x: .76, y: .46, h: m ? 0 : .46, ry: -.25, rz: 0, r: 0, pod: 1, tex: 1 }),
       { s: '#contact', a: '#contact .socle', k: .56, cy: .34, ry: 0, rz: 0, r: 0, pod: 1 },
     ];
   };
