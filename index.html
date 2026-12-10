@@ -14,6 +14,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="intro">
+  <p class="i1">Bienvenue</p>
+  <p class="i2">dans l'univers de</p>
+  <p class="i3">Manassé Akonda</p>
+  <p class="i4">Là où les idées deviennent des applications intelligentes.</p>
+  <span class="i5">Toucher pour entrer</span>
+</div>
 <header>
   <a href="#accueil" class="logo">MANASSE AKONDA</a>
   <nav>
@@ -103,7 +110,27 @@
 </section>
 
 <section id="yaka-details" class="scene clair deux">
-  <div class="tel reveal"><img src="assets/yaka-2.webp" alt="L'assistant YAKA AI propose des électriciens à Matadi" width="500" height="1021" loading="lazy"></div>
+  <div class="demo-bloc">
+    <div id="demo">
+      <div class="vue">
+        <img class="ecran-img" src="assets/yaka-1.webp" alt="Écran Yaka : Accueil" width="500" height="1021" loading="lazy">
+        <div class="chat" hidden>
+          <div class="entete"><b>YAKA AI</b><small>Démonstration</small></div>
+          <div class="fil" aria-live="polite"><div class="bulle">Bonjour ! Écrivez-moi : quel professionnel cherchez-vous ?</div></div>
+          <div class="idees"><button type="button">Un électricien à Matadi</button><button type="button">Devenir pro</button></div>
+          <form><input name="q" placeholder="Écrivez ici…" aria-label="Votre message à YAKA AI" autocomplete="off" maxlength="200"><button aria-label="Envoyer">➤</button></form>
+        </div>
+      </div>
+      <div class="onglets">
+        <button type="button" class="actif" data-img="assets/yaka-1.webp">Accueil</button>
+        <button type="button" data-img="assets/ecran-trouver.webp">Chercher</button>
+        <button type="button" data-img="assets/ecran-boutique.webp">Boutique</button>
+        <button type="button" data-img="assets/ecran-menu.webp">Menu</button>
+        <button type="button" class="bouton-ia">✦ IA</button>
+      </div>
+    </div>
+    <p class="note">Touchez les boutons du téléphone, puis « IA » pour lui écrire. Démo avec réponses préparées : la vraie IA est dans l'application.</p>
+  </div>
   <div class="reveal">
     <h2>Dans Yaka</h2>
     <h3>Mon rôle</h3>
@@ -124,16 +151,17 @@
     <p>Il choisit un métier et sa commune, voit les professionnels disponibles et certifiés, leur écrit, suit la mission, puis donne une note.</p>
     <h3>Pour le professionnel</h3>
     <p>Il crée son profil, ajoute les photos de ses travaux, reçoit des demandes et gagne en confiance grâce aux notes, au badge et au parrainage.</p>
-    <p class="note">Fais glisser pour voir les écrans →</p>
-  </div>
-  <div class="galerie">
+      </div>
+  <div class="mur">
     <figure><img src="assets/ecran-accueil.webp" alt="La page d'accueil" width="400" height="817" loading="lazy"><figcaption>La page d'accueil</figcaption></figure>
-    <figure><img src="assets/ecran-trouver.webp" alt="Trouver un professionnel par métier et par commune" width="400" height="817" loading="lazy"><figcaption>Trouver un professionnel par métier et par commune</figcaption></figure>
-    <figure><img src="assets/ecran-categories.webp" alt="Les catégories de la boutique" width="400" height="817" loading="lazy"><figcaption>Les catégories de la boutique</figcaption></figure>
-    <figure><img src="assets/ecran-boutique.webp" alt="Yaka Shop : acheter près de chez soi" width="400" height="817" loading="lazy"><figcaption>Yaka Shop : acheter près de chez soi</figcaption></figure>
-    <figure><img src="assets/ecran-devenir-pro.webp" alt="Devenir pro : créer son profil et recevoir des demandes" width="400" height="817" loading="lazy"><figcaption>Devenir pro : créer son profil et recevoir des demandes</figcaption></figure>
+    <figure><img src="assets/yaka-1.webp" alt="Mon espace" width="400" height="817" loading="lazy"><figcaption>Mon espace</figcaption></figure>
+    <figure><img src="assets/ecran-trouver.webp" alt="Trouver un professionnel" width="400" height="817" loading="lazy"><figcaption>Trouver un professionnel</figcaption></figure>
+    <figure><img src="assets/yaka-2.webp" alt="YAKA AI (noms floutés)" width="400" height="817" loading="lazy"><figcaption>YAKA AI (noms floutés)</figcaption></figure>
+    <figure><img src="assets/ecran-boutique.webp" alt="Yaka Shop" width="400" height="817" loading="lazy"><figcaption>Yaka Shop</figcaption></figure>
+    <figure><img src="assets/ecran-categories.webp" alt="Les catégories" width="400" height="817" loading="lazy"><figcaption>Les catégories</figcaption></figure>
+    <figure><img src="assets/ecran-devenir-pro.webp" alt="Devenir pro" width="400" height="817" loading="lazy"><figcaption>Devenir pro</figcaption></figure>
     <figure><img src="assets/ecran-messages.webp" alt="La messagerie (noms floutés)" width="400" height="817" loading="lazy"><figcaption>La messagerie (noms floutés)</figcaption></figure>
-    <figure><img src="assets/ecran-menu.webp" alt="Le menu : tout en un geste" width="400" height="817" loading="lazy"><figcaption>Le menu : tout en un geste</figcaption></figure>
+    <figure><img src="assets/ecran-menu.webp" alt="Le menu" width="400" height="817" loading="lazy"><figcaption>Le menu</figcaption></figure>
   </div>
 </section>
 
@@ -160,6 +188,7 @@
 </section>
 </main>
 <script src="main.js"></script>
+<script src="plus.js"></script>
 <script type="module" src="trois-d.js"></script>
 </body>
 </html>

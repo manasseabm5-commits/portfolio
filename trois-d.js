@@ -83,7 +83,7 @@ async function demarrer() {
       { s: '#competences', x: .78, y: .52, h: m ? 0 : .62, ry: -.6, rz: -.22, r: .45 },
       { s: '#ia', x: .82, y: .5, h: m ? 0 : .55, ry: .5, rz: .1, r: .2 },
       { s: '#yaka', a: '#yaka .tel', ry: 0, rz: 0, r: 0 },
-      { s: '#yaka-details', a: '#yaka-details .tel', ry: .25, rz: -.07, r: 0, tex: 1 },
+      { s: '#yaka-details', x: -.4, y: .5, h: 0, ry: .8, rz: -.07, r: 0, tex: 1 },
       { s: '#ecrans', x: 1.2, y: .5, h: 0, ry: .6, rz: 0, r: 0, tex: 1 },
       { s: '#parcours', x: .76, y: .46, h: m ? 0 : .46, ry: -.25, rz: 0, r: 0, pod: 1, tex: 1 },
       { s: '#contact', a: '#contact .socle', k: .56, cy: .34, ry: 0, rz: 0, r: 0, pod: 1 },
