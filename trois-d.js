@@ -126,6 +126,13 @@ async function demarrer() {
     const cible = {};
     for (const c of ['px', 'py', 'ph', 'ry', 'rz']) cible[c] = mix(A[c], B[c], t);
     cible.r = mix(A.r, B.r, t);
+    if (mobile()) {
+      // Sur téléphone, il ne traverse jamais le texte : il rétrécit en partant, grandit en arrivant
+      const C = t < 0.5 ? A : B;
+      const taille = Math.max(0, t < 0.5 ? 1 - t * 3.3 : (t - 0.7) * 3.3);
+      cible.px = C.px; cible.py = C.py; cible.ph = C.ph * Math.min(1, taille);
+      if (actuel) { actuel.px = cible.px; actuel.py = cible.py; actuel.ph = cible.ph; }
+    }
     cible.pod = mix(A.pod || 0, B.pod || 0, t);
     if (!actuel) actuel = { ...cible };
     const douceur = 1 - Math.exp(-(temps - avant) / 110); // léger retard fluide, même sur un téléphone lent

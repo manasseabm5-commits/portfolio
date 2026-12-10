@@ -23,7 +23,8 @@ if (mur && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     photos.forEach((f, i) => {
       const top = haut + f.offsetTop + (i % 3) * 45; // elles arrivent l'une après l'autre
       const p = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * 0.5)));
-      const r = Math.pow(1 - p, 2), [x, y, a, b] = desordre[i % desordre.length];
+      const r = Math.pow(1 - p, 2), [x0, y, a, b] = desordre[i % desordre.length];
+      const x = innerWidth <= 760 ? x0 * 0.25 : x0; // petit écran : les photos restent dans le cadre
       f.style.transform = r < 0.002 ? 'none' : `translate3d(${x * r}px,${y * r}px,${-300 * r}px) rotate(${a * r}deg) rotateY(${b * r}deg)`;
       f.style.opacity = Math.min(1, p * 1.6);
     });
