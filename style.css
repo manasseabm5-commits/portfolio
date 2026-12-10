@@ -188,8 +188,7 @@ html,body{touch-action:pan-x pan-y}
   .fin{min-height:100vh;min-height:100svh;gap:0}
   .deux,.trio{gap:26px}
   h2{font-size:34px;margin-bottom:14px}
-  .projet-ia .slide,.yaka-titre .slide{transform:none}
-  .fond{display:none}
+  .fond{display:block;top:150px;font-size:70vw;opacity:.3}
   .centre{padding:23vw 0 0}
   .centre .geant{font-size:32vw}
   .photo{max-width:260px}
