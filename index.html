@@ -69,13 +69,21 @@
   <div class="reveal carte">
     <p class="chapitre">03 · Projet IA · Capstone Kadea Academy</p>
     <h2>MANASSE, l'assistant carrière</h2>
-    <p>On dépose son CV, on colle une offre d'emploi : l'IA montre où le profil correspond. C'est un conseil, pas une décision d'embauche.</p>
-    <ul class="liste">
-      <li><b>Analyse du CV</b> : score de 0 à 100, points forts, manques et une question d'entretien (modèle gpt-oss-120b via Groq)</li>
-      <li><b>Fine-tuning LoRA</b> : j'ai adapté le modèle de traduction NLLB-200 au français → lingala. Score SacreBLEU de 15,87 à 20,13 sur 202 phrases de test (essai séparé, pas encore branché au site)</li>
-      <li><b>Pitch vocal</b> : le CV transformé en présentation audio (Coqui TTS)</li>
-      <li><b>En production</b> : Docker, tests Pytest, déploiement automatique avec GitHub Actions et Render</li>
-    </ul>
+    <h3>Le problème</h3>
+    <p>Un CV dit « coordination d'équipe », l'offre demande « gestion de projet ». C'est la même chose, mais le candidat croit qu'il n'a pas le niveau et n'ose pas postuler.</p>
+    <h3>Comment ça marche</h3>
+    <ol class="etapes">
+      <li>Le candidat crée son compte et dépose son CV (PDF ou Word).</li>
+      <li>Il colle le texte de l'offre d'emploi.</li>
+      <li>L'IA (gpt-oss-120b via Groq) compare les deux : <b>score de 0 à 100</b>, points forts, ce qui manque.</li>
+      <li>Il s'entraîne avec une <b>question d'entretien</b> et écoute son <b>pitch en audio</b>.</li>
+    </ol>
+    <p>C'est un conseiller : il ne modifie pas le CV et ne décide pas qui sera embauché.</p>
+    <h3>Mon fine-tuning, simplement</h3>
+    <p>J'ai pris un modèle de traduction existant (NLLB-200) et, avec la méthode <b>LoRA</b>, je ne lui ai réentraîné que 0,19 % de ses paramètres pour qu'il traduise mieux le français vers le <b>lingala</b>, avec environ 1 600 phrases.</p>
+    <p>Résultat mesuré sur des phrases jamais vues : <b>15,87 → 20,13</b> (score SacreBLEU). C'est un essai séparé, pas encore branché au site.</p>
+    <h3>Mise en ligne</h3>
+    <p>Application sécurisée (mots de passe hachés, fichiers vérifiés), tests automatiques, Docker, et mise à jour automatique sur Render.</p>
     <ul class="pilules"><li>Python · Flask</li><li>Transformers</li><li>PEFT / LoRA</li><li>FastAPI</li><li>Pandas</li><li>PostgreSQL</li><li>Docker</li></ul>
     <p class="boutons"><a class="btn plein" href="https://manasse.onrender.com" target="_blank" rel="noopener">Essayer l'IA</a></p>
     <p class="note">Hébergement gratuit : le premier chargement peut prendre une minute.</p>
@@ -106,6 +114,26 @@
     <p>L'offre gratuite de l'IA limite le volume par minute. Solution : des échanges plus courts et un modèle de secours.</p>
     <ul class="pilules"><li>Python · Flask</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>API Groq</li><li>Render</li></ul>
     <p class="boutons"><a class="btn plein" href="https://yaka-services-v2.onrender.com" target="_blank" rel="noopener">Ouvrir Yaka</a></p>
+  </div>
+</section>
+
+<section id="ecrans" class="scene clair">
+  <div class="reveal">
+    <h2>Yaka en images</h2>
+    <h3>Pour le client</h3>
+    <p>Il choisit un métier et sa commune, voit les professionnels disponibles et certifiés, leur écrit, suit la mission, puis donne une note.</p>
+    <h3>Pour le professionnel</h3>
+    <p>Il crée son profil, ajoute les photos de ses travaux, reçoit des demandes et gagne en confiance grâce aux notes, au badge et au parrainage.</p>
+    <p class="note">Fais glisser pour voir les écrans →</p>
+  </div>
+  <div class="galerie">
+    <figure><img src="assets/ecran-accueil.webp" alt="La page d'accueil" width="400" height="817" loading="lazy"><figcaption>La page d'accueil</figcaption></figure>
+    <figure><img src="assets/ecran-trouver.webp" alt="Trouver un professionnel par métier et par commune" width="400" height="817" loading="lazy"><figcaption>Trouver un professionnel par métier et par commune</figcaption></figure>
+    <figure><img src="assets/ecran-categories.webp" alt="Les catégories de la boutique" width="400" height="817" loading="lazy"><figcaption>Les catégories de la boutique</figcaption></figure>
+    <figure><img src="assets/ecran-boutique.webp" alt="Yaka Shop : acheter près de chez soi" width="400" height="817" loading="lazy"><figcaption>Yaka Shop : acheter près de chez soi</figcaption></figure>
+    <figure><img src="assets/ecran-devenir-pro.webp" alt="Devenir pro : créer son profil et recevoir des demandes" width="400" height="817" loading="lazy"><figcaption>Devenir pro : créer son profil et recevoir des demandes</figcaption></figure>
+    <figure><img src="assets/ecran-messages.webp" alt="La messagerie (noms floutés)" width="400" height="817" loading="lazy"><figcaption>La messagerie (noms floutés)</figcaption></figure>
+    <figure><img src="assets/ecran-menu.webp" alt="Le menu : tout en un geste" width="400" height="817" loading="lazy"><figcaption>Le menu : tout en un geste</figcaption></figure>
   </div>
 </section>
 
