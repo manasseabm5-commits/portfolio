@@ -53,11 +53,11 @@
     <h2>Ce que je sais faire</h2>
     <h3>Intelligence artificielle</h3>
     <ul class="pilules fort">
-      <li>Créer et entraîner une mini-IA</li><li>Fine-tuning</li><li>Intégrer une IA par API</li><li>Python</li>
+      <li>Créer et entraîner une mini-IA</li><li>Fine-tuning (LoRA)</li><li>Intégrer une IA par API</li><li>Python</li>
     </ul>
     <h3>Web</h3>
     <ul class="pilules">
-      <li>Développer une application web</li><li>Déploiement et mise en production</li><li>Flask</li><li>HTML</li><li>CSS</li><li>Java</li><li>GitHub</li>
+      <li>Développer une application web</li><li>Déploiement et mise en production</li><li>Flask</li><li>Docker</li><li>Tests Pytest</li><li>HTML</li><li>CSS</li><li>Java</li><li>GitHub</li>
     </ul>
     <p class="gris">Français (avancé) · Anglais (général) · Créativité, communication, écoute, travail d'équipe</p>
   </div>
@@ -66,15 +66,16 @@
 <section id="ia" class="scene projet-ia">
   <span class="geant fond slide" aria-hidden="true">IA</span>
   <div class="reveal carte">
-    <p class="chapitre">03 · Projet IA</p>
-    <h2>MANASSE, l'IA qui évalue ton CV</h2>
-    <p>Un travail d'entraînement (fine-tuning) d'une IA existante, mis en ligne dans une application. On dépose son CV, on le compare à une offre d'emploi.</p>
+    <p class="chapitre">03 · Projet IA · Capstone Kadea Academy</p>
+    <h2>MANASSE, l'assistant carrière</h2>
+    <p>On dépose son CV, on colle une offre d'emploi : l'IA montre où le profil correspond. C'est un conseil, pas une décision d'embauche.</p>
     <ul class="liste">
-      <li><b>Score de compatibilité</b> de 0 à 100 %</li>
-      <li><b>Points forts</b> et points à renforcer</li>
-      <li><b>Entretien simulé</b>, noté sur 10, avec un conseil</li>
-      <li><b>Pitch vocal</b> d'environ une minute</li>
+      <li><b>Analyse du CV</b> : score de 0 à 100, points forts, manques et une question d'entretien (modèle gpt-oss-120b via Groq)</li>
+      <li><b>Fine-tuning LoRA</b> : j'ai adapté le modèle de traduction NLLB-200 au français → lingala. Score SacreBLEU de 15,87 à 20,13 sur 202 phrases de test (essai séparé, pas encore branché au site)</li>
+      <li><b>Pitch vocal</b> : le CV transformé en présentation audio (Coqui TTS)</li>
+      <li><b>En production</b> : Docker, tests Pytest, déploiement automatique avec GitHub Actions et Render</li>
     </ul>
+    <ul class="pilules"><li>Python · Flask</li><li>Transformers</li><li>PEFT / LoRA</li><li>FastAPI</li><li>Pandas</li><li>PostgreSQL</li><li>Docker</li></ul>
     <p class="boutons"><a class="btn plein" href="https://manasse.onrender.com" target="_blank" rel="noopener">Essayer l'IA</a></p>
     <p class="note">Hébergement gratuit : le premier chargement peut prendre une minute.</p>
   </div>
@@ -86,14 +87,14 @@
     <div class="reveal cote"><h3>Le problème</h3><p>Trouver près de chez soi un professionnel de confiance : plombier, électricien, coiffeur…</p></div>
     <div class="centre">
       <h2 class="geant slide">YAKA</h2>
-      <div class="tel"><img src="assets/yaka-1.webp" alt="Écran de recherche de professionnels dans YAKA" width="500" height="1000" loading="lazy"></div>
+      <div class="tel"><img src="assets/yaka-1.webp" alt="Accueil de l'application YAKA" width="500" height="1021" loading="lazy"></div>
     </div>
     <div class="reveal cote"><h3>La solution</h3><p>Une plateforme qui relie clients et professionnels, à Kinshasa et Matadi : recherche, missions, messages et boutique.</p></div>
   </div>
 </section>
 
 <section id="yaka-details" class="scene clair deux">
-  <div class="tel reveal"><img src="assets/yaka-2.webp" alt="Boutique YAKA" width="500" height="1000" loading="lazy"></div>
+  <div class="tel reveal"><img src="assets/yaka-2.webp" alt="L'assistant YAKA AI propose des électriciens à Matadi" width="500" height="1021" loading="lazy"></div>
   <div class="reveal">
     <h2>Dans Yaka</h2>
     <h3>Mon rôle</h3>
