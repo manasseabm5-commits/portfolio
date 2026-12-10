@@ -81,9 +81,9 @@ async function demarrer() {
     const sur = (sel, q) => (m ? { ...q, a: sel + ' .socle', k: q.pod ? .56 : .85, cy: q.pod ? .34 : .5 } : q);
     return [
       { s: '#accueil', x: m ? .5 : .74, y: m ? .47 : .56, h: m ? .27 : .52, ry: -.5, rz: .16, r: 1 },
-      sur('#apropos', { s: '#apropos', x: .93, y: .78, h: m ? 0 : .28, ry: .6, rz: -.2, r: .75 }),
+      { s: '#apropos', x: .93, y: .78, h: m ? 0 : .28, ry: .6, rz: -.2, r: .75 },
       sur('#competences', { s: '#competences', x: .78, y: .52, h: m ? 0 : .62, ry: -.6, rz: -.22, r: .45 }),
-      sur('#ia', { s: '#ia', x: .82, y: .5, h: m ? 0 : .55, ry: .5, rz: .1, r: .2 }),
+      { s: '#ia', x: .82, y: .5, h: m ? 0 : .55, ry: .5, rz: .1, r: .2 },
       { s: '#yaka', a: '#yaka .tel', ry: 0, rz: 0, r: 0 },
       { s: '#yaka-details', x: -.4, y: .5, h: 0, ry: .8, rz: -.07, r: 0, tex: 1 },
       { s: '#ecrans', x: 1.2, y: .5, h: 0, ry: .6, rz: 0, r: 0, tex: 1 },
@@ -149,7 +149,7 @@ async function demarrer() {
     if (matEcran.map !== voulu) matEcran.map = voulu;
 
     const demiL = HAUT * camera.aspect / 2, ecart = 1 - actuel.r;
-    roches.visible = actuel.r > 0.03;
+    roches.visible = actuel.r > 0.03 && (!mobile() || scrollY < innerHeight * 0.7); // téléphone : roches à l'accueil seulement
     const base = Math.min(1, demiL / 3.5);
     roches.children.forEach(m => {
       const { x, y, t: gr, n } = m.userData;
